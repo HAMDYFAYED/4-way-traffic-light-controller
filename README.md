@@ -5,10 +5,6 @@ A four-way traffic light control system designed using **Digital Logic ICs**, wi
 
 The project demonstrates the practical application of sequential logic, combinational logic, binary counters, Boolean algebra, and hardware interfacing.
 
-<p align="center">
-  <img src="images/hardware.jpeg" alt="Traffic Light Controller Hardware" width="500">
-</p>
-
 ---
 
 ## 📌 Project Overview
@@ -120,13 +116,13 @@ The design uses:
 ### Hardware Assembly
 The circuit was assembled using breadboards, digital logic ICs, LEDs, transistors, and passive components.
 
-![Hardware Implementation](images/hardware.jpeg)
+![Hardware Implementation](traffic-project/images/hardware.jpeg)
 
 ### Circuit Flowchart
-![System Flowchart](images/flowchart.png)
+![System Flowchart](traffic-project/images/flowchart.png)
 
 ### Proteus Simulation
-![Proteus Schematic](images/schematic.jpeg)
+![Proteus Schematic](traffic-project/images/schematic.jpeg)
 
 ## 🖥️ Simulation
 
@@ -162,10 +158,6 @@ The detailed engineering report includes:
 - Add emergency vehicle priority.
 - Improve the system's timing and control flexibility.
 
-
-## ⚠️ Limitations
-
-This project is an educational low-voltage demonstrator. It does not include safety-certified traffic control features and must not be used to control real road traffic.
 
 ## 👨‍💻 Author
 
