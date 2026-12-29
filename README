@@ -1,0 +1,31 @@
+# 🚦 4-Way Traffic Light Controller
+
+A traffic light controller for a four-way intersection, built using digital logic ICs without a microcontroller. The project was simulated in Proteus and implemented in hardware.
+
+## 📷 Hardware
+![Hardware](images/hardware.jpeg)
+
+## 📐 Schematic
+![Schematic](images/schematic.jpeg)
+
+## 🧩 Main Components
+| Component | Function |
+|-----------|----------|
+| NE555 | Generates the clock pulses |
+| 74LS191 | 4-bit counter that steps through the states |
+| 74LS04 | NOT gates |
+| 74LS11 | 3-input AND gates |
+| 74LS32 | OR gates |
+| LEDs and resistors | Traffic light indicators |
+
+## ⚙️ How It Works
+1. The NE555 timer produces a continuous clock signal.
+2. The 74LS191 counts these pulses, and each count represents a state.
+3. The logic gates decode the counter outputs and turn on the correct LEDs.
+4. The sequence repeats automatically.
+
+## ▶️ How to Run the Simulation
+1. Install Proteus.
+2. Open `proteus/traffic_light.pdsprj`.
+3. Press **Play**.
+
