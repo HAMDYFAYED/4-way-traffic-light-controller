@@ -162,6 +162,7 @@ The detailed engineering report includes:
 - Add emergency vehicle priority.
 - Improve the system's timing and control flexibility.
 
+
 ## ⚠️ Limitations
 
 This project is an educational low-voltage demonstrator. It does not include safety-certified traffic control features and must not be used to control real road traffic.
