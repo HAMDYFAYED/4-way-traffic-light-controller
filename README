@@ -1,36 +1,62 @@
+<div align="center">
+
 # 🚦 4-Way Traffic Light Controller
 
-A traffic light controller for a four-way intersection, built using digital logic ICs without a microcontroller. The project was simulated in Proteus and implemented in hardware.
+**Digital logic design: no microcontroller, no code.**
 
-## 📷 Hardware
-![Hardware](images/hardware.jpeg)
+![Logic](https://img.shields.io/badge/Logic-74LS%20TTL-blue)
+![Clock](https://img.shields.io/badge/Clock-NE555-orange)
+![Simulation](https://img.shields.io/badge/Simulation-Proteus-1c79b3)
 
-## 📐 Schematic
-![Schematic](images/schematic.jpeg)
+<img src="images/hardware.jpeg" alt="Breadboard build" width="420">
+
+</div>
+
+---
+
+## 📌 Overview
+A traffic light controller for a four-way intersection, simulated in Proteus and implemented in hardware. An NE555 timer clocks a 74LS191 counter, whose three lower bits are decoded into **8 states**. Each road gets a green phase, then a yellow phase, while the other roads stay red.
+
+## 🔀 Flowchart
+<p align="center"><img src="images/flowchart.png" alt="Flowchart" width="500"></p>
+
+## 🔁 State Sequence
+
+| State | QC QB QA | Road 1 | Road 2 | Road 3 | Road 4 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| S0 | 000 | 🟢 | 🔴 | 🔴 | 🔴 |
+| S1 | 001 | 🟡 | 🔴 | 🔴 | 🔴 |
+| S2 | 010 | 🔴 | 🟢 | 🔴 | 🔴 |
+| S3 | 011 | 🔴 | 🟡 | 🔴 | 🔴 |
+| S4 | 100 | 🔴 | 🔴 | 🟢 | 🔴 |
+| S5 | 101 | 🔴 | 🔴 | 🟡 | 🔴 |
+| S6 | 110 | 🔴 | 🔴 | 🔴 | 🟢 |
+| S7 | 111 | 🔴 | 🔴 | 🔴 | 🟡 |
 
 ## 🧩 Main Components
-| Component | Function |
-|-----------|----------|
-| NE555 | Generates the clock pulses |
-| 74LS191 | 4-bit counter that steps through the states |
-| 74LS04 | NOT gates |
-| 74LS11 | 3-input AND gates |
-| 74LS32 | OR gates |
-| LEDs and resistors | Traffic light indicators |
 
-## ⚙️ How It Works
-1. The NE555 timer produces a continuous clock signal.
-2. The 74LS191 counts these pulses, and each count represents a state.
-3. The logic gates decode the counter outputs and turn on the correct LEDs.
-4. The sequence repeats automatically.
+| Component | Qty | Role |
+|---|:---:|---|
+| NE555 | 1 | Clock generator |
+| 74LS191 | 1 | Binary up counter |
+| 74LS04 | 1 | Inverts the counter bits |
+| 74LS11 | 3 | Decodes the 8 states |
+| 74LS32 | 1 | Red light logic |
+| LEDs (red, yellow, green) | 4 each | Signal heads |
 
-## ▶️ How to Run the Simulation
-1. Install Proteus.
-2. Open `proteus/traffic_light.pdsprj`.
-3. Press **Play**.
+## 📐 Simulation
+![Proteus schematic](images/schematic.jpeg)
 
-## 🎥 Demo Video
-PUT_VIDEO_LINK_HERE
+Open the `.pdsprj` file from the `proteus` folder and press **Play**.
 
-## 📄 Report
-[Read the full report](docs/report.pdf)
+## 📄 Documentation
+📘 **[Design Report (PDF)](docs/report.pdf)**: truth tables, K-maps, wiring and calculations. It describes a proposed design, which may differ from the build shown here.
+
+## 🚀 Future Improvements
+- Longer green phase than yellow
+- All-red clearance interval
+- Pedestrian crossing and emergency priority
+- PCB design
+
+## 👥 Team
+- **Hamdy**, Mechatronics Engineering, Badr University in Cairo
